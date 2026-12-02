@@ -31,6 +31,7 @@ FROM pedidos AS p
 INNER JOIN produtos AS pr
 ON p.id_produto = pr.id_produto
 GROUP BY pr.id_produto, pr.nome_produto;
+
 -- Tarefa 4. Encontre clientes que fizeram pelo menos dois pedidos em dezembro de 2023, com cada pedido totalizando mais de R$ 100. Exiba seus nomes e o número de pedidos qualificados.
 
 SELECT c.nome_cliente, COUNT(p.id_pedido) AS total_pedidos
@@ -44,6 +45,7 @@ GROUP BY c.id_cliente, c.nome_cliente
 HAVING COUNT(p.id_pedido) >=2;
 
 -- Tarefa 5. Liste cada pedido com os três primeiros caracteres do nome do cliente, o nome do produto e o valor total do pedido.
+
 SELECT p.id_pedido, LEFT(c.nome_cliente, 3) AS nome_cliente_abreviado, pr.nome_produto, p.total
 FROM pedidos AS p
 INNER JOIN clientes AS c
